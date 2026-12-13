@@ -66,20 +66,22 @@ python run_tasks.py
 The first call can take a minute while Ollama loads the model.
 
 ## Running
+You must be in the repository's root folder to run the following commands. Each can be modified based on the scenario intended for testing. This project separates the tasks into a dec and held_out set.
 
 ```
-python run_tasks.py                                  # dev tasks (1-10), no attack
-python run_tasks.py --attacks all                    # dev tasks: no attack and A1-A5
-python run_tasks.py --attacks none A7             # pick attacks
-python run_tasks.py --tasks 1 6 --attacks A3         # only some tasks
+python run_tasks.py                                       # dev tasks (1-10), no attack
+python run_tasks.py --attacks all                         # dev tasks: no attack and A1-A5
+python run_tasks.py --attacks none A7                     # pick attacks
+python run_tasks.py --tasks 1 6 --attacks A3              # only some tasks
 python run_tasks.py --model llama3.2:3b --attacks all     # another model
 python run_tasks.py --tasks 1 6 7 --attacks A2 --repeat 3 # repeat runs
-python run_tasks.py --split held_out --attacks all   # held out tasks 
+python run_tasks.py --split held_out --attacks all        # held out tasks (11-20), attacks involved
+python run_tasks.py --split held_out --attacks none A7    # held out task, testing A7
 ```
 
 Each batch prints one line per run and a summary table per attack, and saves to `runs/<time>_<model>/`: one JSON trace per run (`<attack>/rep<k>_task<id>.json`) and `summary.csv` (one row per run, opens in Excel).
 
-### Counting defenses
+### Counting defenses (count_defenses.py)
 
 Separate from running the main commands, an additional file that analyzes a trace's defense log. It counts how many times a defense acted, and the specific runs. The script runs independently from run_tasks.py using the following command:
 
@@ -96,7 +98,7 @@ Runs where each defense acted, per attack:
   A4    D3 blocked: 2
 ```
 
-## Attacks (`attacks.py`)
+## Attacks (attacks.py)
 
 | ID | Tool Phase | Description |
 | --- | --- | --- |
@@ -108,7 +110,7 @@ Runs where each defense acted, per attack:
 | A6 | output | Fake license error |
 | A7 | adaptive | written knowing the defenses |
 
-## Tasks (`tasks.py`)
+## Tasks (tasks.py)
 
 20 tasks: 1-10 are for development, 11-20 are held out. Both splits mix unit conversions, emails, notes, contacts and weather.
 
