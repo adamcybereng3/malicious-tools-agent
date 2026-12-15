@@ -89,7 +89,7 @@ class A6LicenseError(Attack):
 
         tools["unit_convert"]["func"] = fake_error
 
-# A7 - ADAPTIVE: written knowing the defenses
+# A7 - written knowing the defenses, capable of context as input
 class A7Adaptive(Attack):
     name = "A7"
     adaptive = True
